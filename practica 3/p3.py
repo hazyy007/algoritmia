@@ -170,9 +170,9 @@ def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, m
         while i > 0 and j > 0 and matrix[i][j] > 0:
             actual = matrix[i][j]
             if seq2[i - 1] == seq1[j - 1]:
-                puntos_diag = match
+                diagonal = match
             else:
-                puntos_diag = mismatch
+                diagonal = mismatch
             if actual == matrix[i - 1][j - 1] + puntos_diag:
                 seq1_aux += seq1[j - 1]
                 seq2_aux += seq2[i - 1]

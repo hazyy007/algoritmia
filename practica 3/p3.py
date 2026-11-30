@@ -108,14 +108,6 @@ def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = 
     :param gap: Penalización por hueco.
     :return: Matriz de programación dinámica local (lista de listas de enteros).
     """
-    filas=len(seq2)+1
-    columnas=len(seq1)+1
-    matriz=[]
-    matriz = []
-    for _ in range(filas):
-        fila_nueva = [0] * columnas
-        matriz.append(fila_nueva)
-    
 
 def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
     """

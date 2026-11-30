@@ -95,11 +95,9 @@ def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str,
             align1 += seq1[j-1]
             align2 += "-"
             j -= 1
-    #invertir cadenas de texto
     align1 = align1[::-1]
     align2 = align2[::-1]
     total_score = matrix[-1][-1]
-    #return tupla
     return (align1, align2, total_score)
 
 # I.B Alineamiento Local: Smith-Waterman

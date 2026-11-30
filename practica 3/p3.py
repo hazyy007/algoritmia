@@ -98,7 +98,6 @@ def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str,
     #invertir cadenas de texto
     align1 = align1[::-1]
     align2 = align2[::-1]
-
     total_score = matrix[-1][-1]
     #return tupla
     return (align1, align2, total_score)
@@ -122,7 +121,23 @@ def smith_waterman_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int = 
     :param gap: Penalización por hueco.
     :return: Matriz de programación dinámica local (lista de listas de enteros).
     """
-
+    filas=len(seq2)+1
+    columnas=len(seq1)+1
+    matriz=[]
+    for _ in range(filas):
+        fila_nueva = [0] * columnas
+        matriz.append(fila_nueva)
+    for i in range(1, filas):
+        for j in range(1, columnas):
+            if seq2[i - 1] == seq1[j - 1]:
+                diagonal = matriz[i - 1][j - 1] + match
+            else:
+                diagonal = matriz[i - 1][j - 1] + mismatch
+            arriba = matriz[i - 1][j] + gap
+            izquierda = matriz[i][j - 1] + gap
+            matriz[i][j] = max(0, diagonal, arriba, izquierda)
+    return matriz
+    
 def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
     """
     Reconstruye el alineamiento local óptimo y su puntuación a partir de la matriz 
@@ -140,8 +155,45 @@ def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, m
     :param gap: Penalización por hueco.
     :return: Tupla con (sub_seq1, sub_seq2, max_score).
     """
-    pass
+    def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
+        i = 0
+        j = 0
+        seq1_aux = ""
+        seq2_aux = ""
+        filas = len(seq2) + 1
+        columnas = len(seq1) + 1
+        maximo = 0
+        for a in range(filas):
+            for b in range(columnas):
+                if matrix[a][b] > maximo:
+                    maximo = matrix[a][b]
+                    i = a
+                    j = b
+        while i > 0 and j > 0 and matrix[i][j] > 0:
+            actual = matrix[i][j]
+            if seq2[i - 1] == seq1[j - 1]:
+                puntos_diag = match
+            else:
+                puntos_diag = mismatch
+            if actual == matrix[i - 1][j - 1] + puntos_diag:
+                seq1_aux += seq1[j - 1]
+                seq2_aux += seq2[i - 1]
+                i -= 1
+                j -= 1
+            elif actual == matrix[i - 1][j] + gap:
+                seq1_aux += "-"
+                seq2_aux += seq2[i - 1]
+                i -= 1
+            elif actual == matrix[i][j - 1] + gap:
+                seq1_aux += seq1[j - 1]
+                seq2_aux += "-"
+                j -= 1
+        seq1_aux = seq1_aux[::-1]
+        seq2_aux = seq2_aux[::-1]
+        return (seq1_aux, seq2_aux, maximo)
+        
 
+    
 # =============================================================================
 # II. Optimización de Rutas en una Cuadrícula
 # =============================================================================

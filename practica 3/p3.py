@@ -53,7 +53,7 @@ def needleman_wunsch_matrix(seq1: str, seq2: str, match: int = 2, mismatch: int 
     return matriz
 
 def needleman_wunsch_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
-    """"
+    """
     Reconstruye las secuencias alineadas globalmente y calcula el score total a partir 
     de la matriz de programación dinámica de Needleman-Wunsch mediante backtracking.
 
@@ -153,42 +153,41 @@ def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, m
     :param gap: Penalización por hueco.
     :return: Tupla con (sub_seq1, sub_seq2, max_score).
     """
-    def smith_waterman_backtracking(matrix: list[list[int]], seq1: str, seq2: str, match: int = 2, mismatch: int = -1, gap: int = -1) -> tuple[str, str, int]:
-        i = 0
-        j = 0
-        seq1_aux = ""
-        seq2_aux = ""
-        filas = len(seq2) + 1
-        columnas = len(seq1) + 1
-        maximo = 0
-        for a in range(filas):
-            for b in range(columnas):
-                if matrix[a][b] > maximo:
-                    maximo = matrix[a][b]
-                    i = a
-                    j = b
-        while i > 0 and j > 0 and matrix[i][j] > 0:
-            actual = matrix[i][j]
-            if seq2[i - 1] == seq1[j - 1]:
-                diagonal = match
-            else:
-                diagonal = mismatch
-            if actual == matrix[i - 1][j - 1] + diagonal:
-                seq1_aux += seq1[j - 1]
-                seq2_aux += seq2[i - 1]
-                i -= 1
-                j -= 1
-            elif actual == matrix[i - 1][j] + gap:
-                seq1_aux += "-"
-                seq2_aux += seq2[i - 1]
-                i -= 1
-            elif actual == matrix[i][j - 1] + gap:
-                seq1_aux += seq1[j - 1]
-                seq2_aux += "-"
-                j -= 1
-        seq1_aux = seq1_aux[::-1]
-        seq2_aux = seq2_aux[::-1]
-        return (seq1_aux, seq2_aux, maximo)
+    i = 0
+    j = 0
+    seq1_aux = ""
+    seq2_aux = ""
+    filas = len(seq2) + 1
+    columnas = len(seq1) + 1
+    maximo = 0
+    for a in range(filas):
+        for b in range(columnas):
+            if matrix[a][b] > maximo:
+                maximo = matrix[a][b]
+                i = a
+                j = b
+    while i > 0 and j > 0 and matrix[i][j] > 0:
+        actual = matrix[i][j]
+        if seq2[i - 1] == seq1[j - 1]:
+            diagonal = match
+        else:
+            diagonal = mismatch
+        if actual == matrix[i - 1][j - 1] + diagonal:
+            seq1_aux += seq1[j - 1]
+            seq2_aux += seq2[i - 1]
+            i -= 1
+            j -= 1
+        elif actual == matrix[i - 1][j] + gap:
+            seq1_aux += "-"
+            seq2_aux += seq2[i - 1]
+            i -= 1
+        elif actual == matrix[i][j - 1] + gap:
+            seq1_aux += seq1[j - 1]
+            seq2_aux += "-"
+            j -= 1
+    seq1_aux = seq1_aux[::-1]
+    seq2_aux = seq2_aux[::-1]
+    return (seq1_aux, seq2_aux, maximo)
         
 
     

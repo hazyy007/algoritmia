@@ -219,7 +219,7 @@ def min_path_recursive(grid: list[list[int]], i: int, j: int) -> int:
         return grid[i][j] + min_path_recursive(grid, i-1, j)
 
     coste_arriba = min_path_recursive(grid, i - 1, j)
-    coste_izquierda= min_path_recursive(grid, i, j-1)
+    coste_izquierda = min_path_recursive(grid, i, j-1)
 
     return grid[i][j] + min(coste_arriba, coste_izquierda)
 
